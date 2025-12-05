@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MLB Team Logo Board - TikTok Overlay</title>
+  <style>
+    :root {
+      --purple: #a020f0;
+      --red: #e32121;
+      --bg: #050505;
+      --card-bg: #141414;
+      --taken: #3a3a3a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2b063b, #050505 60%);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--white);
+      overflow: hidden;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* HEADER */
+    .header {
+      width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(160,32,240,0.28), rgba(227,33,33,0.28));
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      gap: 10px;
+      box-shadow: 0 0 18px rgba(0,0,0,0.85);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 2px solid rgba(255,255,255,0.9);
+      background: rgba(0,0,0,0.7);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .brand-subtitle {
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      opacity: 0.95;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(227,33,33,0.9);
+    }
+
+    /* BOARD */
+    .board {
+      flex: 1;
+      width: 100%;
+      background: rgba(0,0,0,0.9);
+      border-radius: 16px;
+      padding: 8px 8px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 0 22px rgba(0,0,0,0.9);
+    }
+
+    .instructions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      opacity: 0.85;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0 2px;
+    }
+
+    .instructions span.highlight {
+      color: var(--purple);
+    }
+
+    /* GRID */
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .team {
+      background: radial-gradient(circle at top, rgba(160,32,240,0.25), rgba(5,5,5,0.95));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 4px 2px 3px 2px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.12s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px;
+    }
+
+    .team:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 10px rgba(160,32,240,0.65);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .team.taken {
+      background: var(--taken);
+      opacity: 0.55;
+      border-color: rgba(255,255,255,0.05);
+      box-shadow: none;
+    }
+
+    .team-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      margin-bottom: 1px;
+    }
+
+    .abbrev {
+      font-size: 0.68rem;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+    }
+
+    .name {
+      font-size: 0.55rem;
+      opacity: 0.88;
+      line-height: 1.1;
+    }
+
+    .check {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--purple);
+      color: white;
+      font-size: 0.65rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team.taken .check {
+      display: flex;
+    }
+
+    @media (max-width: 1400px) {
+      body {
+        padding: 8px 10px;
+      }
+      .grid {
+        gap: 3px;
+      }
+      .team-logo {
+        width: 22px;
+        height: 22px;
+      }
+      .abbrev {
+        font-size: 0.63rem;
+      }
+      .name {
+        font-size: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div class="header-left">
+        <!-- 🔥 Change this to your actual logo file name/path -->
+        <img src="highroller-logo.png" alt="High Roller Sports Cards" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-name">High Roller Sports Cards</div>
+          <div class="brand-subtitle">MLB Random / PYT Team Board</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="live-pill">
+          <div class="dot"></div>
+          LIVE
+        </div>
+      </div>
+    </header>
+
+    <main class="board">
+      <div class="instructions">
+        <span>Click teams to mark as <span class="highlight">taken</span></span>
+        <span>Refresh page to reset</span>
+      </div>
+
+      <div class="grid" id="teamGrid"></div>
+    </main>
+  </div>
+
+  <script>
+    const teams = [
+      { a: "ATL", n: "Atlanta Braves",  logo: "logos/ATL.png" },
+      { a: "MIA", n: "Miami Marlins",  logo: "logos/MIA.png" },
+      { a: "NYM", n: "New York Mets",  logo: "logos/NYM.png" },
+      { a: "PHI", n: "Philadelphia Phillies", logo: "logos/PHI.png" },
+      { a: "WSH", n: "Washington Nationals", logo: "logos/WSH.png" },
+
+      { a: "CHC", n: "Chicago Cubs", logo: "logos/CHC.png" },
+      { a: "CIN", n: "Cincinnati Reds", logo: "logos/CIN.png" },
+      { a: "MIL", n: "Milwaukee Brewers", logo: "logos/MIL.png" },
+      { a: "PIT", n: "Pittsburgh Pirates", logo: "logos/PIT.png" },
+      { a: "STL", n: "St. Louis Cardinals", logo: "logos/STL.png" },
+
+      { a: "ARI", n: "Arizona Diamondbacks", logo: "logos/ARI.png" },
+      { a: "COL", n: "Colorado Rockies", logo: "logos/COL.png" },
+      { a: "LAD", n: "Los Angeles Dodgers", logo: "logos/LAD.png" },
+      { a: "SD",  n: "San Diego Padres", logo: "logos/SD.png" },
+      { a: "SF",  n: "San Francisco Giants", logo: "logos/SF.png" },
+
+      { a: "BAL", n: "Baltimore Orioles", logo: "logos/BAL.png" },
+      { a: "BOS", n: "Boston Red Sox", logo: "logos/BOS.png" },
+      { a: "NYY", n: "New York Yankees", logo: "logos/NYY.png" },
+      { a: "TB",  n: "Tampa Bay Rays", logo: "logos/TB.png" },
+      { a: "TOR", n: "Toronto Blue Jays", logo: "logos/TOR.png" },
+
+      { a: "CWS", n: "Chicago White Sox", logo: "logos/CWS.png" },
+      { a: "CLE", n: "Cleveland Guardians", logo: "logos/CLE.png" },
+      { a: "DET", n: "Detroit Tigers", logo: "logos/DET.png" },
+      { a: "KC",  n: "Kansas City Royals", logo: "logos/KC.png" },
+      { a: "MIN", n: "Minnesota Twins", logo: "logos/MIN.png" },
+
+      { a: "HOU", n: "Houston Astros", logo: "logos/HOU.png" },
+      { a: "LAA", n: "Los Angeles Angels", logo: "logos/LAA.png" },
+      { a: "OAK", n: "Oakland Athletics", logo: "logos/OAK.png" },
+      { a: "SEA", n: "Seattle Mariners", logo: "logos/SEA.png" },
+      { a: "TEX", n: "Texas Rangers", logo: "logos/TEX.png" }
+    ];
+
+    const grid = document.getElementById("teamGrid");
+
+    teams.forEach(t => {
+      const div = document.createElement("div");
+      div.className = "team";
+
+      div.innerHTML = `
+        <img class="team-logo" src="${t.logo}" alt="${t.n} logo" />
+        <div class="abbrev">${t.a}</div>
+        <div class="name">${t.n}</div>
+        <div class="check">✓</div>
+      `;
+
+      div.addEventListener("click", () => {
+        div.classList.toggle("taken");
+      });
+
+      grid.appendChild(div);
+    });
+  </script>
+</body>
+</html>
